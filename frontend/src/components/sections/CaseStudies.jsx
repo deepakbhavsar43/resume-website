@@ -33,6 +33,12 @@ function DeepDive({ study, open, onOpenChange }) {
             <span className="text-ink-secondary">{study.metricLabel}</span>
           </div>
 
+          {study.note && (
+            <p className="font-mono-label text-[11px] uppercase tracking-widest text-ink-tertiary -mt-3" data-testid="case-study-note">
+              {study.note}
+            </p>
+          )}
+
           {[
             { k: "Problem", v: study.problem },
             { k: "Approach", v: study.approach },
@@ -114,6 +120,9 @@ export default function CaseStudies() {
                     <span className="font-display font-extrabold text-3xl text-cobalt">{s.metric}</span>
                     <span className="text-sm text-ink-secondary">{s.metricLabel}</span>
                   </div>
+                  {s.note && (
+                    <p className="mt-4 font-mono-label text-[10px] uppercase tracking-widest text-ink-tertiary">{s.note}</p>
+                  )}
                 </div>
               </button>
             </Reveal>

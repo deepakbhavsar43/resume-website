@@ -1,7 +1,7 @@
 import SectionHeader from "@/components/sections/SectionHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { PROJECTS } from "@/data/content";
-import { ArrowUpRight } from "lucide-react";
+import { Github } from "lucide-react";
 
 export default function Projects() {
   return (
@@ -12,16 +12,25 @@ export default function Projects() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-ink/10 border border-ink/10">
           {PROJECTS.map((p, i) => (
             <Reveal key={p.title} delay={(i % 3) * 0.06} className="bg-bone">
-              <div className="group p-7 md:p-8 h-full flex flex-col" data-testid={`project-${i}`}>
+              <a
+                href={p.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="group p-7 md:p-8 h-full flex flex-col cursor-pointer"
+                data-testid={`project-${i}`}
+              >
                 <div className="flex items-start justify-between mb-6">
                   <span className="font-mono-label text-[11px] uppercase tracking-widest text-cobalt border border-cobalt/30 px-2.5 py-1 rounded-full">
                     {p.tag}
                   </span>
-                  <ArrowUpRight size={18} className="text-ink-tertiary transition-all group-hover:text-cobalt group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <Github size={18} className="text-ink-tertiary transition-all group-hover:text-cobalt group-hover:scale-110" />
                 </div>
-                <h3 className="font-display font-bold text-xl tracking-tight text-ink mb-2">{p.title}</h3>
-                <p className="text-sm text-ink-secondary leading-relaxed">{p.desc}</p>
-              </div>
+                <h3 className="font-display font-bold text-xl tracking-tight text-ink mb-2 group-hover:text-cobalt transition-colors">{p.title}</h3>
+                <p className="text-sm text-ink-secondary leading-relaxed flex-1">{p.desc}</p>
+                <span className="mt-5 font-mono-label text-[11px] uppercase tracking-widest text-ink-tertiary group-hover:text-ink transition-colors">
+                  View on GitHub →
+                </span>
+              </a>
             </Reveal>
           ))}
         </div>

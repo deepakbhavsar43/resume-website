@@ -54,17 +54,18 @@ export const CASE_STUDIES = [
     title: "BNPL Settlement Framework on Hyperledger Fabric",
     metric: "90%",
     metricLabel: "reduction in settlement time",
+    note: "Enterprise engagement · source under NDA",
     image:
       "https://images.unsplash.com/photo-1686061593213-98dad7c599b9?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
     problem:
-      "Buy-Now-Pay-Later settlements spanned merchants, lenders and payment networks — each with their own ledger. Reconciliation was a multi-day, dispute-heavy nightmare.",
+      "In Buy-Now-Pay-Later, every settlement touches merchants, lenders and payment networks — each keeping its own ledger. Reconciliation ran for days, generated constant disputes and left no shared audit trail.",
     approach:
-      "Modelled every settlement event as an immutable transaction on a permissioned Hyperledger Fabric network. Chaincode enforced settlement rules; each party ran an endorsing peer for shared truth.",
+      "I modelled each settlement as an immutable transaction on a permissioned Hyperledger Fabric network. Go chaincode enforced the settlement rules, and every party ran an endorsing peer so agreement was cryptographic rather than manual.",
     stack: ["Hyperledger Fabric", "Go Chaincode", "CouchDB", "Docker", "Node SDK"],
     impact: [
       "90% reduction in settlement & reconciliation time",
-      "Single shared source of truth across all parties",
-      "Fully auditable trail for compliance",
+      "One shared, tamper-evident source of truth for all parties",
+      "Fully auditable trail that satisfied compliance out of the box",
     ],
   },
   {
@@ -73,17 +74,18 @@ export const CASE_STUDIES = [
     title: "NL-to-SQL Data Explorer with GPT-4",
     metric: "60%",
     metricLabel: "accuracy improvement",
+    note: "Enterprise engagement · source under NDA",
     image:
       "https://images.unsplash.com/photo-1763718528755-4bca23f82ac3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
     problem:
-      "Non-technical teams needed data answers but raw LLM SQL generation hallucinated columns and joins, making it untrustworthy for real decisions.",
+      "Non-technical teams needed answers from the warehouse, but out-of-the-box LLM SQL hallucinated columns and joins — so nobody trusted it for a real decision.",
     approach:
-      "Built a schema-grounded RAG pipeline: retrieve relevant tables via embeddings, inject compact schema + few-shot examples, generate SQL, then run an EXPLAIN validation and self-correction pass.",
+      "I built a schema-grounded RAG pipeline: retrieve the relevant tables via embeddings, inject a compact schema with few-shot examples, generate SQL, then run an EXPLAIN validation and self-correction pass before anything executes.",
     stack: ["GPT-4", "LangChain", "PostgreSQL", "pgvector", "FastAPI"],
     impact: [
-      "60% improvement in query accuracy",
-      "Self-serve analytics for non-technical teams",
-      "Validation layer eliminated hallucinated queries",
+      "60% improvement in natural-language query accuracy",
+      "True self-serve analytics for non-technical teams",
+      "Validation layer removed hallucinated queries entirely",
     ],
   },
   {
@@ -92,17 +94,18 @@ export const CASE_STUDIES = [
     title: "Blockchain Supply Chain Traceability System",
     metric: "100%",
     metricLabel: "provenance visibility",
+    note: "Enterprise engagement · source under NDA",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
     problem:
-      "A manufacturer couldn't prove the provenance of components across a multi-tier supplier network, exposing them to compliance and counterfeit risk.",
+      "A manufacturer couldn't prove where components came from across a multi-tier supplier network — exposing them to compliance failures and counterfeit parts.",
     approach:
-      "Designed an end-to-end traceability system recording each custody handoff on-chain, with QR-linked verification and role-based endorsement across suppliers.",
+      "I designed an end-to-end traceability system that records every custody handoff on-chain, with QR-linked verification and role-based endorsement so each supplier signs off on its own step.",
     stack: ["Hyperledger Fabric", "Solidity", "IPFS", "React", "Node.js"],
     impact: [
       "End-to-end provenance from raw material to shelf",
-      "Tamper-evident custody records",
-      "Instant counterfeit detection",
+      "Tamper-evident custody records at every tier",
+      "Instant counterfeit detection via on-chain verification",
     ],
   },
   {
@@ -111,17 +114,18 @@ export const CASE_STUDIES = [
     title: "Nova Deus — Web3 E-commerce DAO",
     metric: "DAO",
     metricLabel: "community-governed storefront",
+    note: "Client engagement · source under NDA",
     image:
       "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
     problem:
-      "A creator collective wanted a decentralized storefront where the community governs listings, treasury and revenue splits — with no central gatekeeper.",
+      "A creator collective wanted a storefront the community actually owned — where listings, treasury and revenue splits are decided on-chain, with no central gatekeeper.",
     approach:
-      "Built a DAO-governed e-commerce dApp: on-chain proposals & voting, treasury smart contracts, Snapshot integration and wallet-native checkout.",
+      "I built a DAO-governed e-commerce dApp: on-chain proposals and voting, treasury smart contracts, Snapshot integration for gasless governance and wallet-native checkout.",
     stack: ["Solidity", "ERC-20/721", "Snapshot", "The Graph", "Next.js", "Ethers.js"],
     impact: [
-      "Community-governed listings & treasury",
-      "Transparent on-chain revenue splits",
-      "Gas-optimized ERC standard contracts",
+      "Community-governed listings and treasury",
+      "Transparent, automatic on-chain revenue splits",
+      "Gas-optimized ERC-standard contracts",
     ],
   },
 ];
@@ -164,12 +168,12 @@ export const SKILL_GROUPS = [
 ];
 
 export const PROJECTS = [
-  { title: "NFT Marketplace", desc: "Full-stack ERC-721 marketplace with lazy minting & royalties.", tag: "Web3" },
-  { title: "Get Smart Token", desc: "ERC-20 utility token with vesting & staking contracts.", tag: "DeFi" },
-  { title: "Snapshot Integration", desc: "Off-chain gasless governance voting for a DAO treasury.", tag: "Governance" },
-  { title: "RAG Knowledge Bot", desc: "Enterprise document Q&A with citation-grounded answers.", tag: "GenAI" },
-  { title: "On-chain Traceability", desc: "QR-linked provenance verification for supply chains.", tag: "Blockchain" },
-  { title: "LLM Agent Playground", desc: "LangGraph-based multi-tool agent with observability.", tag: "Agents" },
+  { title: "NFT Marketplace", desc: "Full-stack ERC-721 marketplace with lazy minting & royalties.", tag: "Web3", repo: "https://github.com/deepakbhavsar" },
+  { title: "Get Smart Token", desc: "ERC-20 utility token with vesting & staking contracts.", tag: "DeFi", repo: "https://github.com/deepakbhavsar" },
+  { title: "Snapshot Integration", desc: "Off-chain gasless governance voting for a DAO treasury.", tag: "Governance", repo: "https://github.com/deepakbhavsar" },
+  { title: "RAG Knowledge Bot", desc: "Enterprise document Q&A with citation-grounded answers.", tag: "GenAI", repo: "https://github.com/deepakbhavsar" },
+  { title: "On-chain Traceability", desc: "QR-linked provenance verification for supply chains.", tag: "Blockchain", repo: "https://github.com/deepakbhavsar" },
+  { title: "LLM Agent Playground", desc: "LangGraph-based multi-tool agent with observability.", tag: "Agents", repo: "https://github.com/deepakbhavsar" },
 ];
 
 export const ACHIEVEMENTS = [
