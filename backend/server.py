@@ -94,7 +94,10 @@ async def get_current_admin(
         payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
         if payload.get("type") != "access":
             raise HTTPException(status_code=401, detail="Invalid token type")
-        user = await db.users.find_one({"_id": ObjectId(payload["sub"])})
+        try:
+            user = await db.users.find_one({"_id": ObjectId(payload["sub"])})
+        except Exception:
+            raise HTTPException(status_code=401, detail="Invalid token")
         if not user or user.get("role") != "admin":
             raise HTTPException(status_code=401, detail="Admin not found")
         user["_id"] = str(user["_id"])

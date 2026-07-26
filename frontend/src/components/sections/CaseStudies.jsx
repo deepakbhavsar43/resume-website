@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import SectionHeader from "@/components/sections/SectionHeader";
 import { Reveal } from "@/components/motion/Reveal";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { CASE_STUDIES } from "@/data/content";
 
 function DeepDive({ study, open, onOpenChange }) {
@@ -15,6 +15,7 @@ function DeepDive({ study, open, onOpenChange }) {
         data-testid="case-study-dialog"
       >
         <DialogTitle className="sr-only">{study.title}</DialogTitle>
+        <DialogDescription className="sr-only">{study.label} — case study deep dive.</DialogDescription>
         <div className="relative aspect-[21/9] overflow-hidden rounded-t-2xl">
           <img src={study.image} alt={study.title} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
