@@ -1,0 +1,113 @@
+{
+  "theme_strategy": {
+    "mode": "light",
+    "rationale": "High-end Swiss editorial meets tech. Light mode allows for stark architectural contrast and premium whitespace, setting the tone for an Awwwards-winning portfolio. Clean, crisp, and extremely professional."
+  },
+  "typography": {
+    "primary_heading": {
+      "family": "Cabinet Grotesk",
+      "weights": ["800", "900"],
+      "usage": "Massive Hero text, Section Titles, Case Study Headers. Use tight tracking (tracking-tighter) and leading-none. It brings the 'Bold & Cohesive' editorial vibe.",
+      "import": "@import url('https://fonts.cdnfonts.com/css/cabinet-grotesk');"
+    },
+    "body": {
+      "family": "Satoshi",
+      "weights": ["400", "500"],
+      "usage": "Narrative bio, case study descriptions, blog text. Generous line height (leading-relaxed) for maximum readability.",
+      "import": "@import url('https://fonts.cdnfonts.com/css/satoshi');"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": ["400", "600"],
+      "usage": "Numbered manifesto chapters (01., 02.), availability badge, tech stack tags, mini-labels.",
+      "import": "@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap');"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#FDFDFD",
+      "surface": "#F5F5F3",
+      "surface_raised": "#EBEBE8"
+    },
+    "text": {
+      "primary": "#0A0A0A",
+      "secondary": "#52525B",
+      "tertiary": "#A1A1AA"
+    },
+    "accent": {
+      "primary": "#0047FF",
+      "hover": "#0036CC",
+      "description": "Electric Cobalt. Used extremely sparingly. It acts as an editorial spot color—think a single vibrant sticker on a stark white poster."
+    },
+    "borders": {
+      "subtle": "rgba(10, 10, 10, 0.08)",
+      "strong": "rgba(10, 10, 10, 1)"
+    }
+  },
+  "layouts": {
+    "grid_system": "The Tetris Grid / Bento Grid. Use varying col-spans (col-span-4, col-span-8, col-span-full) and row-spans to avoid boring symmetrical layouts.",
+    "spacing": "Extremely generous. Sections should be padded with py-32 or py-48. Inner bento cards should have p-8 or p-12.",
+    "borders_and_radii": "Sharp or ultra-minimal. Radius: rounded-none or max rounded-2xl. Borders: 1px solid subtle borders on everything to show the skeleton."
+  },
+  "visual_enhancers": {
+    "hero_reveal": "Kinetic masked text reveal. Wrap text lines in overflow-hidden, and animate a 100% to 0% Y-translate on load using Framer Motion.",
+    "parallax_scrolling": "Use framer-motion useScroll to move background elements or images slightly slower than the foreground.",
+    "editorial_marquee": "Massive typography or mono-spaced tech stack list moving infinitely across the screen. Border top and bottom, very slow.",
+    "numbered_chapters": "Every main section must start with a massive, structured number (e.g., '01.', '02.') positioned asymmetrically.",
+    "availability_badge": "A pill-shaped badge in the hero: '🟢 Available for Freelance / Full-Time'. Floating/pulsing green dot."
+  },
+  "motion": {
+    "libraries": ["framer-motion", "lenis"],
+    "scroll_engine": "MANDATORY: Use '@studio-freight/react-lenis' for smooth momentum scrolling to make the site feel like a premium app.",
+    "micro_interactions": "Hover states should include slight scale down (scale-95), border color shifts, or an arrow sliding right.",
+    "page_transitions": "A sleek wipe or fade-up on route changes."
+  },
+  "3d_libraries": {
+    "selection": "tsparticles or framer-motion",
+    "usage": "In the hero background, implement a subtle interactive network graph, particle mesh, or fluid SVG to represent 'Blockchain & Distributed Systems' without overwhelming the text. Keep it very subtle."
+  },
+  "component_instructions": {
+    "HeroSection": "Full height (min-h-screen). Contains the massive headline, the masked reveal, the badge, and dual CTAs.",
+    "CaseStudyCard": "Image wrapper with overflow-hidden. Image scales up 1.05x on hover. Text sits below or side-by-side with hard 1px borders.",
+    "SkillsBento": "A tight grid of tags, cards, and perhaps a massive stat block. '8,890+ Rep' should be its own dominant square.",
+    "Testimonial": "Giant quotation mark, large typography, author info in Mono font.",
+    "BlogEditor": "Use Shadcn forms and inputs. Clean, medium-width reading layout."
+  },
+  "image_urls": {
+    "avatar_placeholder": {
+      "url": "https://images.pexels.com/photos/29376747/pexels-photo-29376747.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Abstract 3D digital sculpture to be used as the stylized placeholder avatar instead of a real headshot."
+    },
+    "hero_background_texture": {
+      "url": "https://images.unsplash.com/photo-1765046255517-412341954c4c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhdGElMjBuZXR3b3JrJTIwZ2VvbWV0cmljJTIwd2hpdGV8ZW58MHx8fHwxNzg1MDUzNTU5fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract white wavy surface grid pattern to be used as a subtle background element or mask."
+    },
+    "case_study_1": {
+      "url": "https://images.unsplash.com/photo-1686061593213-98dad7c599b9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwzfHxtaW5pbWFsJTIwY2xlYW4lMjB0ZWNobm9sb2d5JTIwaW50ZXJmYWNlJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc4NTA1MzU1OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Clean data dashboard interface for the BNPL Settlement case study."
+    },
+    "case_study_2": {
+      "url": "https://images.unsplash.com/photo-1763718528755-4bca23f82ac3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHw0fHxtaW5pbWFsJTIwY2xlYW4lMjB0ZWNobm9sb2d5JTIwaW50ZXJmYWNlJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc4NTA1MzU1OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Clean UI interface for NL-to-SQL / AI case study."
+    },
+    "case_study_3": {
+      "url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwxfHxtaW5pbWFsJTIwY2xlYW4lMjB0ZWNobm9sb2d5JTIwaW50ZXJmYWNlJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc4NTA1MzU1OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Dark analytics interface to contrast the light theme for the Blockchain Supply Chain case study."
+    }
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Do NOT use Inter, Roboto, or standard Tailwind sans-serif defaults for headings. Use the designated custom fonts.",
+    "All React code must use .js or .jsx extensions, NOT .tsx. Use standard JS syntax.",
+    "MANDATORY: DO NOT use complete transparent backgrounds for the header/navbar if content scrolls behind it. Use a solid or heavily blurred glassmorphism backdrop.",
+    "Every interaction needs micro-animations. Use Framer Motion for scroll reveals.",
+    "Use 2-3x more spacing than feels comfortable. If you think p-4 is enough, use p-8 or p-12.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., data-testid='hero-cta-button').",
+    "Never use placeholder URLs (like via.placeholder.com). Use the provided image_urls.",
+    "Implement Lenis for smooth momentum scrolling. This is critical for the Awwwards-level feel."
+  ],
+  "accessibility": {
+    "contrast": "Ensure Electric Cobalt meets contrast against white backgrounds. Use text-shadow on text overlapping images.",
+    "motion": "Respect prefers-reduced-motion CSS queries for users who are sensitive to heavy parallax."
+  }
+}
