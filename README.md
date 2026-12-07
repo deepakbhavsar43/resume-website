@@ -26,7 +26,8 @@ It is a fully static site: no server or database, and it can be hosted free anyw
 - **Command palette** (`Ctrl/⌘ + K`): jump to sections, switch theme, copy email, download the résumé.
 - Custom cursor, magnetic buttons, cursor-following spotlight on cards, SVG grain overlay, and a live IST clock in the footer.
 - **Accessibility**: all motion is turned off under `prefers-reduced-motion`; content is visible without JS; skip link, focus rings, keyboard-friendly palette and menu.
-- **SEO**: meta and Open Graph tags, a social share image (`public/og.png`), JSON-LD `Person` schema, sitemap and robots.txt.
+- **SEO**: keyword-targeted title and description, canonical URL, Open Graph + Twitter cards with a share image (`public/og.png`), JSON-LD `@graph` (Person + ProfilePage + WebSite, with employer, skills, credentials and social profiles), a generated `robots.txt` that points to the sitemap, a deduplicated sitemap, a web manifest and an Apple touch icon. The 404 page is `noindex`.
+- **LLM visibility**: [`/llms.txt`](https://llmstxt.org) (short Markdown index) and `/llms-full.txt` (the whole profile in one Markdown file), both linked from the page `<head>`. `robots.txt` explicitly allows AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others). All three files are generated from `src/data/site.ts` at build time, so they never go stale. SEO metadata lives in the `SEO` block of that file.
 
 ## Edit content
 

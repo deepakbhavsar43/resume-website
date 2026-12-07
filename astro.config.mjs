@@ -13,6 +13,7 @@ export default defineConfig({
   base,
   output: "static",
   trailingSlash: "ignore",
-  integrations: [sitemap()],
+  // filter drops the duplicate "/repo" entry that appears next to "/repo/" when a base path is set
+  integrations: [sitemap({ filter: (page) => page.endsWith("/") })],
   vite: { plugins: [tailwindcss()] },
 });

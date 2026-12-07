@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
-<Base title="404: Page not found">
+<Base title="404: Page not found" noindex>
   <main class="container-x grid min-h-dvh place-content-center text-center">
     <p class="label">Error 404</p>
     <h1 class="mt-4 text-[clamp(3rem,10vw,8rem)] leading-none font-medium tracking-[-0.05em]">

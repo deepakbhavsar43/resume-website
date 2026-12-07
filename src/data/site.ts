@@ -15,13 +15,41 @@ export const PROFILE = {
   timezone: "Asia/Kolkata",
   resume: "Deepak-Bhavsar-Resume.pdf",
   summary:
-    "AI Engineer with 6+ years of experience, 3+ of them building Generative AI applications with OpenAI GPT-5, Gemini and Azure OpenAI: LangGraph agents, document extraction pipelines, RAG, NL → SQL and synthetic data. Before that, I built enterprise blockchain networks and smart contracts.",
+    "AI Engineer with 6+ years of experience, 3+ of them building Generative AI applications with OpenAI GPT-5, Gemini and Azure OpenAI: LangGraph agents, document extraction pipelines, RAG, NL → SQL and synthetic data. Previously built enterprise blockchain networks and smart contracts.",
   // Only links that are filled in are shown on the site.
   socials: [
     { label: "GitHub", href: "https://github.com/deepakbhavsar43" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/deepakbhavsar43/" },
     { label: "Stack Overflow", href: "https://stackoverflow.com/users/deepak-bhavsar?tab=profile" },
   ],
+};
+
+// Search / social / LLM metadata. Keep description under ~155 characters (Google truncates longer ones).
+export const SEO = {
+  title: "Deepak Bhavsar | AI Engineer: LLM Apps, LangGraph Agents & RAG",
+  description:
+    "AI Engineer in India with 6+ years' experience building LLM apps, LangGraph agents, RAG and NL→SQL on GPT-5, Gemini and Azure OpenAI. Open to AI roles.",
+  keywords: [
+    "Deepak Bhavsar",
+    "AI Engineer",
+    "Generative AI Engineer",
+    "LLM Engineer",
+    "LangGraph",
+    "LangChain",
+    "RAG",
+    "AI agents",
+    "NL to SQL",
+    "Azure OpenAI",
+    "OpenAI GPT-5",
+    "Gemini",
+    "Python",
+    "FastAPI",
+    "Hyperledger Fabric",
+    "Solidity",
+    "Surat",
+    "India",
+  ],
+  employer: { name: "Zensar Technologies", url: "https://www.zensar.com" },
 };
 
 export const NAV = [

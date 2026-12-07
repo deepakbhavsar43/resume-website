@@ -1,30 +1,79 @@
 ---
 import "../styles/global.css";
-import { PROFILE } from "../data/site";
+import { PROFILE, SEO, EXPERIENCE, CERTIFICATIONS, SKILLS } from "../data/site";
+import { BASE, absUrl } from "../lib/url";
 
 interface Props {
   title?: string;
   description?: string;
+  /** Keep this page out of search results (e.g. the 404 page). */
+  noindex?: boolean;
 }
-const {
-  title = `${PROFILE.name}, ${PROFILE.role}`,
-  description = PROFILE.summary,
-} = Astro.props;
+const { title = SEO.title, description = SEO.description, noindex = false } = Astro.props;
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(`${base}og.png`, Astro.site);
+const home = absUrl(Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = absUrl(Astro.site, "og.png");
+const sameAs = PROFILE.socials.filter((s) => s.href).map((s) => s.href);
 
+// Structured data: a ProfilePage about a Person, plus the WebSite itself.
+// This is what Google (and LLM crawlers) read to understand who the site is about.
+const personId = `${home}#person`;
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: PROFILE.name,
-  jobTitle: PROFILE.role,
-  email: `mailto:${PROFILE.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Surat", addressRegion: "Gujarat", addressCountry: "IN" },
-  url: canonical.href,
-  sameAs: PROFILE.socials.filter((s) => s.href).map((s) => s.href),
-  knowsAbout: ["Generative AI", "Large Language Models", "AI Agents", "RAG", "LangGraph", "OpenAI", "Gemini", "Azure OpenAI", "Playwright", "Hyperledger Fabric", "Solidity"],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: PROFILE.name,
+      givenName: "Deepak",
+      familyName: "Bhavsar",
+      jobTitle: "AI Engineer",
+      description: PROFILE.summary,
+      url: home,
+      image: ogImage,
+      email: `mailto:${PROFILE.email}`,
+      sameAs,
+      address: { "@type": "PostalAddress", addressLocality: "Surat", addressRegion: "Gujarat", addressCountry: "IN" },
+      worksFor: { "@type": "Organization", name: SEO.employer.name, url: SEO.employer.url },
+      hasOccupation: {
+        "@type": "Occupation",
+        name: "AI Engineer",
+        occupationLocation: { "@type": "Country", name: "India" },
+        skills: SKILLS.flatMap((g) => g.items).join(", "),
+      },
+      knowsAbout: [
+        "Generative AI", "Large Language Models", "AI Agents", "LangGraph", "LangChain",
+        "Retrieval-Augmented Generation", "NL to SQL", "Prompt Engineering", "OpenAI", "Gemini",
+        "Azure OpenAI", "Python", "FastAPI", "Playwright", "Hyperledger Fabric", "Solidity",
+      ],
+      hasCredential: CERTIFICATIONS.map((c) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: c.title,
+        recognizedBy: { "@type": "Organization", name: c.by },
+      })),
+      alumniOf: EXPERIENCE.slice(1).map((j) => ({ "@type": "Organization", name: j.company })),
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${home}#profile`,
+      url: home,
+      name: SEO.title,
+      description: SEO.description,
+      inLanguage: "en",
+      mainEntity: { "@id": personId },
+      about: { "@id": personId },
+      primaryImageOfPage: ogImage,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${home}#website`,
+      url: home,
+      name: `${PROFILE.name}: Portfolio`,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+  ],
 };
 ---
 
@@ -35,20 +84,39 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
+    <meta name="keywords" content={SEO.keywords.join(", ")} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+
+    <link rel="icon" type="image/svg+xml" href={`${BASE}favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${BASE}apple-touch-icon.png`} />
+    <link rel="manifest" href={`${BASE}site.webmanifest`} />
+    <link rel="sitemap" href={`${BASE}sitemap-index.xml`} />
+    <!-- Machine-readable profile for LLMs and AI assistants (https://llmstxt.org) -->
+    <link rel="alternate" type="text/markdown" href={`${BASE}llms.txt`} title="LLM-friendly summary (llms.txt)" />
+    <link rel="alternate" type="text/markdown" href={`${BASE}llms-full.txt`} title="Full profile for LLMs (llms-full.txt)" />
     <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={`${PROFILE.name}: Portfolio`} />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${PROFILE.name}, AI Engineer: I build LLM apps enterprises can trust.`} />
+    <meta property="profile:first_name" content="Deepak" />
+    <meta property="profile:last_name" content="Bhavsar" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <!-- Runs before first paint: picks the theme with no flash, and flags JS / reduced motion -->
     <script is:inline>
