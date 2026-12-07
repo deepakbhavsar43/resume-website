@@ -1,0 +1,26 @@
+---
+import { ABOUT, STATS } from "../data/site";
+import SectionHead from "./SectionHead.astro";
+---
+
+<section id="about" class="py-28 md:py-40">
+  <div class="container-x">
+    <SectionHead index="01" label="About" />
+
+    <!-- Each word lights up as you scroll (see scrubText in motion.ts) -->
+    <p data-scrub-text class="max-w-5xl text-[clamp(1.6rem,3.6vw,3.25rem)] leading-[1.15] font-medium tracking-[-0.03em]">
+      {ABOUT}
+    </p>
+
+    <dl class="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-28 lg:grid-cols-4">
+      {STATS.map((s) => (
+        <div class="spotlight flex flex-col justify-between gap-10 bg-bg p-6 md:p-8">
+          <dt class="order-2 text-sm leading-snug text-muted">{s.label}</dt>
+          <dd class="order-1 text-5xl font-medium tracking-tight md:text-6xl">
+            {s.prefix}<span data-count={s.value}>{s.value}</span><span class="text-accent">{s.suffix}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+---
+import "../styles/global.css";
+import { PROFILE } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = `${PROFILE.name}, ${PROFILE.role}`,
+  description = PROFILE.summary,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(`${base}og.png`, Astro.site);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PROFILE.name,
+  jobTitle: PROFILE.role,
+  email: `mailto:${PROFILE.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Surat", addressRegion: "Gujarat", addressCountry: "IN" },
+  url: canonical.href,
+  sameAs: PROFILE.socials.filter((s) => s.href).map((s) => s.href),
+  knowsAbout: ["Generative AI", "Large Language Models", "AI Agents", "RAG", "LangGraph", "OpenAI", "Gemini", "Azure OpenAI", "Playwright", "Hyperledger Fabric", "Solidity"],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Runs before first paint: picks the theme with no flash, and flags JS / reduced motion -->
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        const saved = localStorage.getItem("theme");
+        d.dataset.theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        d.classList.add("js");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("reduce");
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh overflow-x-clip bg-bg text-fg">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-fg focus:px-4 focus:py-2 focus:text-bg">
+      Skip to content
+    </a>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>

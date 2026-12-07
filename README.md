@@ -1,106 +1,73 @@
-# Deepak Bhavsar — Portfolio v2
+# Deepak Bhavsar: Portfolio v3
 
-A modern, lead-generating personal portfolio positioning Deepak Bhavsar as a **Blockchain & GenAI Engineer**. Built as an award-worthy, kinetic single-page site with a MongoDB-backed blog and a protected admin panel.
+Personal portfolio for an AI Engineer working on LLM apps, RAG, agents and NL → SQL, with a blockchain background.
+It is a fully static site: no server or database, and it can be hosted free anywhere.
 
-> Blockchain & GenAI Engineer — 6+ years building enterprise-grade distributed systems and LLM applications.
+## Stack
 
-## ✨ Features
+| | |
+|---|---|
+| Framework | [Astro](https://astro.build): static HTML output, only the JS you write is shipped |
+| Styling | Tailwind CSS v4, with CSS variables for the dark / light themes |
+| Motion | GSAP + ScrollTrigger + SplitText, Lenis smooth scroll |
+| Fonts | Geist, Geist Mono and Instrument Serif, self-hosted via Fontsource (no Google Fonts request) |
+| Contact | [Web3Forms](https://web3forms.com) (free); falls back to `mailto:` if no key is set |
 
-- **Kinetic hero** with masked line-by-line reveal, animated particle network, availability badge and dual CTAs
-- **About** with animated stat counters + numbered manifesto chapters
-- **Case studies** (4) with deep-dive dialogs (Problem → Approach → Tech Stack → Impact)
-- **Services**, **Skills** bento grid, **Selected Projects** (with GitHub links), **Achievements** + testimonial
-- **Contact form** → stored in MongoDB + email notification via **Resend** (with honeypot spam trap)
-- **Resume** download
-- **Blog** — MongoDB-backed, tag filtering, markdown rendering, SEO meta / robots.txt / sitemap.xml
-- **Admin panel** (`/admin`) — JWT auth, create/edit/delete posts, contact inbox
+## Effects and techniques used
 
-## 🧱 Tech Stack
+- **Hero**: masked line-by-line text reveal (SplitText), plus an interactive canvas network. Nodes are pulled toward the cursor and accent "packets" travel along the links. The canvas pauses when off-screen or when the tab is hidden.
+- **Hero scroll-out**: the hero scales down and fades as you scroll; the canvas moves at a parallax rate.
+- **Velocity marquee**: speeds up, reverses and skews with your scroll speed.
+- **Scrubbed paragraph**: each word of the About text lights up as you scroll.
+- **Pinned horizontal scroll** for project cards on desktop, with cards that tilt as they cross the screen (`containerAnimation`). On mobile they stack vertically.
+- **Self-drawing timeline** for experience, with count-up stats.
+- **Theme toggle** that reveals the new theme as a circle from the button (View Transitions API), with no flash of the wrong theme on load.
+- **Scroll progress bar** in pure CSS (`animation-timeline: scroll()`), no JS.
+- **Command palette** (`Ctrl/⌘ + K`): jump to sections, switch theme, copy email, download the résumé.
+- Custom cursor, magnetic buttons, cursor-following spotlight on cards, SVG grain overlay, and a live IST clock in the footer.
+- **Accessibility**: all motion is turned off under `prefers-reduced-motion`; content is visible without JS; skip link, focus rings, keyboard-friendly palette and menu.
+- **SEO**: meta and Open Graph tags, a social share image (`public/og.png`), JSON-LD `Person` schema, sitemap and robots.txt.
 
-| Layer     | Tech                                                        |
-|-----------|-------------------------------------------------------------|
-| Frontend  | React, Tailwind CSS, Framer Motion, Lenis (smooth scroll)   |
-| Backend   | FastAPI, Motor (async MongoDB)                              |
-| Database  | MongoDB                                                     |
-| Email     | Resend                                                      |
-| Auth      | JWT (Bearer) + bcrypt                                       |
+## Edit content
 
-**Design system:** "Stark Swiss Editorial" — bone-white base, Electric Cobalt accent, Cabinet Grotesk / Satoshi / JetBrains Mono.
+All text lives in **[`src/data/site.ts`](src/data/site.ts)**: profile, projects, experience, skills, awards.
+Social links with an empty `href` are hidden.
 
-## 📁 Structure
+### Résumé PDF
 
-```
-/app
-├── backend/            # FastAPI app
-│   ├── server.py       # API: auth, blog CRUD, contact, startup seeding
-│   ├── requirements.txt
-│   └── .env            # (not committed) see .env.example
-└── frontend/           # React app
-    ├── src/
-    │   ├── pages/      # Home, BlogList, BlogPost, AdminLogin, AdminDashboard
-    │   ├── components/ # sections/, ui/ (shadcn), Navbar, Footer
-    │   ├── data/       # static content
-    │   ├── lib/        # api client, markdown renderer
-    │   └── context/    # AuthContext
-    └── .env            # (not committed) see .env.example
-```
+The downloadable résumé (`public/Deepak-Bhavsar-Resume.pdf`) is generated from **[`resume/resume.html`](resume/resume.html)**.
+Edit that file, then regenerate the PDF with your local Chrome or Edge:
 
-## 🚀 Local Setup
-
-### Prerequisites
-- Node.js + Yarn, Python 3.11+, MongoDB running locally
-
-### Backend
 ```bash
-cd backend
-cp .env.example .env      # fill in real values
-pip install -r requirements.txt
-# started via supervisor on 0.0.0.0:8001 in this environment
+npm run resume    # writes public/Deepak-Bhavsar-Resume.pdf (2 pages, A4, selectable text for ATS)
 ```
 
-### Frontend
+Set `CHROME_PATH` if your browser is installed somewhere unusual. Commit the regenerated PDF; the deploy just copies it.
+
+## Run locally
+
 ```bash
-cd frontend
-cp .env.example .env      # set REACT_APP_BACKEND_URL
-yarn install
-yarn start
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # outputs to dist/
+npm run preview   # serve the built site
 ```
 
-## 🔑 Environment Variables
+## Contact form (optional, free)
 
-**Backend (`backend/.env`)**
-- `MONGO_URL`, `DB_NAME` — MongoDB connection
-- `JWT_SECRET` — random 64-char hex for signing tokens
-- `ADMIN_EMAIL`, `ADMIN_PASSWORD` — seeded admin account
-- `RESEND_API_KEY`, `SENDER_EMAIL`, `CONTACT_NOTIFY_EMAIL` — contact email delivery
+1. Go to <https://web3forms.com>, enter your email and copy the access key it sends you.
+2. Local: create `.env` with `PUBLIC_WEB3FORMS_KEY=your-key`.
+3. GitHub Pages: repo **Settings → Secrets and variables → Actions → Variables** → add `PUBLIC_WEB3FORMS_KEY`.
 
-**Frontend (`frontend/.env`)**
-- `REACT_APP_BACKEND_URL` — base URL of the backend (all API calls prefixed with `/api`)
+The key is meant to be public, so it's fine in client code. Without one, the form opens the visitor's email app instead.
 
-> ⚠️ `.env` files are git-ignored. Never commit real secrets — use `.env.example` as the template.
+## Deploy (all free)
 
-## 📡 API Overview
+**GitHub Pages** (already set up): `.github/workflows/deploy.yml` builds and deploys on every push to `master`.
+In the repo, go to **Settings → Pages → Source** and choose **GitHub Actions**.
+The site will be at `https://deepakbhavsar43.github.io/resume-website/`.
 
-All routes are prefixed with `/api`.
+**Netlify / Vercel / Cloudflare Pages**: import the repo. Build command `npm run build`, output folder `dist`.
+No base path is needed. Set `SITE_URL` to your final URL so canonical and OG links are correct.
 
-| Method | Endpoint                     | Auth  | Description                        |
-|--------|------------------------------|-------|------------------------------------|
-| POST   | `/auth/login`                | —     | Returns JWT access token           |
-| GET    | `/auth/me`                   | Admin | Current admin                      |
-| POST   | `/contact`                   | —     | Submit inquiry (stores + emails)   |
-| GET    | `/contact/submissions`       | Admin | List submissions                   |
-| GET    | `/blog/posts`                | —     | Published posts (`?tag=`)          |
-| GET    | `/blog/tags`                 | —     | Distinct tags                      |
-| GET    | `/blog/posts/{slug}`         | —     | Single post                        |
-| GET    | `/blog/admin/posts`          | Admin | All posts (incl. drafts)           |
-| POST   | `/blog/posts`                | Admin | Create post                        |
-| PUT    | `/blog/posts/{id}`           | Admin | Update post                        |
-| DELETE | `/blog/posts/{id}`           | Admin | Delete post                        |
-
-## 🔐 Admin
-
-Visit `/admin` and sign in with the credentials from `ADMIN_EMAIL` / `ADMIN_PASSWORD`. The admin user is seeded idempotently on backend startup.
-
----
-
-Built with FastAPI · React · MongoDB.
+**Custom domain**: set `SITE_URL=https://yourdomain.com` and `BASE_PATH=/`.

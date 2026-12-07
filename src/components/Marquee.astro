@@ -1,0 +1,17 @@
+---
+import { MARQUEE } from "../data/site";
+const items = [...MARQUEE, ...MARQUEE]; // duplicated so the loop is seamless
+---
+
+<div class="overflow-hidden border-y border-line py-5" aria-label="Technologies I work with">
+  <div id="marquee" class="will-change-transform">
+    <ul class="marquee-track">
+      {items.map((t, i) => (
+        <li class="flex shrink-0 items-center gap-8 pr-8 text-2xl font-medium tracking-tight md:text-4xl" aria-hidden={i >= MARQUEE.length ? "true" : undefined}>
+          <span class={i % 3 === 1 ? "serif-i text-muted" : ""}>{t}</span>
+          <span class="text-accent" aria-hidden="true">✦</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

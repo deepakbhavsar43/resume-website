@@ -1,0 +1,59 @@
+---
+import { PROFILE } from "../data/site";
+import SectionHead from "./SectionHead.astro";
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
+---
+
+<section id="contact" class="relative isolate overflow-hidden border-t border-line py-28 md:py-40">
+  <div class="pointer-events-none absolute -top-1/2 left-1/2 -z-10 size-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)]" aria-hidden="true"></div>
+  <div class="container-x">
+    <SectionHead index="06" label="Contact" />
+
+    <div class="grid gap-16 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <h2 class="text-[clamp(2.8rem,7.5vw,7rem)] leading-[0.92] font-medium tracking-[-0.045em]" data-split>
+          Let's build <span class="serif-i text-accent">something.</span>
+        </h2>
+        <p class="mt-8 max-w-md text-lg text-muted">
+          Open to AI engineering roles and interesting GenAI projects. {PROFILE.relocation}.
+        </p>
+
+        <button type="button" data-copy={PROFILE.email} class="group mt-10 flex items-center gap-3 text-xl font-medium tracking-tight md:text-2xl" data-magnetic>
+          <span class="border-b border-line pb-1 transition-colors group-hover:border-accent">{PROFILE.email}</span>
+          <span data-copy-label class="chip">copy</span>
+        </button>
+
+        <ul class="mt-10 flex flex-wrap gap-3">
+          {PROFILE.socials.filter((s) => s.href).map((s) => (
+            <li><a href={s.href} target="_blank" rel="noopener" class="btn btn-ghost !py-2.5">{s.label} ↗</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <form id="contact-form" data-key={key} data-email={PROFILE.email} class="space-y-5 lg:col-span-6 lg:pt-4" novalidate>
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block">
+            <span class="label">Name</span>
+            <input required name="name" autocomplete="name" class="mt-2 w-full border-b border-line bg-transparent py-3 text-lg outline-none transition-colors placeholder:text-faint focus:border-accent" placeholder="Jane Doe" />
+          </label>
+          <label class="block">
+            <span class="label">Email</span>
+            <input required type="email" name="email" autocomplete="email" class="mt-2 w-full border-b border-line bg-transparent py-3 text-lg outline-none transition-colors placeholder:text-faint focus:border-accent" placeholder="jane@company.com" />
+          </label>
+        </div>
+        <label class="block">
+          <span class="label">Message</span>
+          <textarea required name="message" rows="5" class="mt-2 w-full resize-none border-b border-line bg-transparent py-3 text-lg outline-none transition-colors placeholder:text-faint focus:border-accent" placeholder="Tell me about the role or project…"></textarea>
+        </label>
+        <div class="flex flex-wrap items-center gap-5 pt-3">
+          <button type="submit" class="btn btn-primary" data-magnetic>
+            Send message
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+          <p data-form-status class="text-sm text-muted" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

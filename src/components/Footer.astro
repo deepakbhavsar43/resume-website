@@ -1,0 +1,23 @@
+---
+import { PROFILE } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="container-x flex flex-col gap-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
+    <p>© {year} {PROFILE.name}. Built with Astro, GSAP &amp; Lenis.</p>
+    <p class="font-mono text-xs">
+      Surat, IN · <time id="local-time" data-tz={PROFILE.timezone}>--:--</time> IST
+    </p>
+    <a href="#top" class="group inline-flex items-center gap-2 hover:text-fg">
+      Back to top
+      <svg class="size-4 transition-transform group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </a>
+  </div>
+  <!-- Giant name that slides up as you reach the end -->
+  <div class="overflow-hidden" aria-hidden="true">
+    <p data-footer-name class="container-x translate-y-[30%] text-center text-[clamp(4rem,17vw,17rem)] leading-[0.8] font-semibold tracking-[-0.06em] text-fg/[0.06] select-none">
+      {PROFILE.firstName}
+    </p>
+  </div>
+</footer>

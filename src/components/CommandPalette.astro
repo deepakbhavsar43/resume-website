@@ -1,0 +1,28 @@
+---
+import { NAV, PROFILE } from "../data/site";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+// Each action: data-action is handled in src/scripts/palette.ts
+const actions = [
+  ...NAV.map((n) => ({ label: `Go to ${n.label}`, hint: "Section", action: "goto", value: n.href })),
+  { label: "Toggle dark / light theme", hint: "Theme", action: "theme", value: "" },
+  { label: "Copy email address", hint: "Contact", action: "copy", value: PROFILE.email },
+  { label: "Download résumé", hint: "PDF", action: "link", value: `${base}${PROFILE.resume}` },
+  ...PROFILE.socials.filter((s) => s.href).map((s) => ({ label: `Open ${s.label}`, hint: "Link", action: "link", value: s.href })),
+];
+---
+
+<dialog id="palette" class="m-auto mt-[15vh] w-[min(560px,calc(100%-2rem))] overflow-hidden rounded-2xl border border-line bg-bg-2 p-0 text-fg shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+  <div class="flex items-center gap-3 border-b border-line px-4">
+    <svg class="size-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+    <input id="palette-input" type="text" placeholder="Type a command…" autocomplete="off" aria-label="Search commands" aria-controls="palette-list" class="h-14 flex-1 bg-transparent outline-none placeholder:text-faint" />
+    <kbd class="chip">Esc</kbd>
+  </div>
+  <ul id="palette-list" role="listbox" class="max-h-[50vh] overflow-y-auto p-2">
+    {actions.map((a) => (
+      <li role="option" data-action={a.action} data-value={a.value} data-label={a.label.toLowerCase()} class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm aria-selected:bg-fg/[0.07]">
+        <span>{a.label}</span><span class="label">{a.hint}</span>
+      </li>
+    ))}
+  </ul>
+</dialog>

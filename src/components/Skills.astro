@@ -1,0 +1,36 @@
+---
+import { SKILLS } from "../data/site";
+import SectionHead from "./SectionHead.astro";
+---
+
+<section id="skills" class="py-28 md:py-40">
+  <div class="container-x">
+    <SectionHead index="04" label="Toolbox" />
+    <h2 class="mb-16 max-w-3xl text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.04em] md:mb-20" data-split>
+      The <span class="serif-i">stack.</span>
+    </h2>
+
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {SKILLS.map((g) => (
+        <div
+          data-reveal
+          class:list={[
+            "spotlight flex flex-col rounded-3xl border border-line bg-card p-7",
+            g.lead && "md:col-span-2 lg:row-span-2 lg:p-10",
+            g.wide && "md:col-span-2 lg:col-span-4 lg:flex-row lg:items-center lg:justify-between lg:gap-10",
+          ]}
+        >
+          <h3 class:list={["font-medium tracking-tight", g.lead ? "text-3xl md:text-4xl" : "text-xl"]}>
+            {g.title}
+            {g.lead && <span class="serif-i ml-2 text-accent">primary</span>}
+          </h3>
+          <ul class:list={["mt-6 flex flex-wrap gap-2", g.lead && "lg:mt-auto", g.wide && "lg:mt-0"]}>
+            {g.items.map((s) => (
+              <li class:list={["chip hover:border-fg hover:text-fg", g.lead && "!px-4 !py-2 !text-sm"]}>{s}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

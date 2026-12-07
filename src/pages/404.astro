@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<Base title="404: Page not found">
+  <main class="container-x grid min-h-dvh place-content-center text-center">
+    <p class="label">Error 404</p>
+    <h1 class="mt-4 text-[clamp(3rem,10vw,8rem)] leading-none font-medium tracking-[-0.05em]">
+      Lost in the <span class="serif-i text-accent">latent space.</span>
+    </h1>
+    <p class="mt-6 text-muted">This page doesn't exist.</p>
+    <a href={base} class="btn btn-primary mx-auto mt-10">Back home</a>
+  </main>
+</Base>

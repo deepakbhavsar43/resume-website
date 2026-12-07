@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Theme tokens ─────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --bg: #f4f3ef;
+  --bg-2: #ebe9e3;
+  --fg: #111110;
+  --muted: #5f5e5a;
+  --faint: #8c8a84;
+  --line: rgb(17 17 16 / 0.1);
+  --card: rgb(255 255 255 / 0.55);
+  --accent: #e2490f;
+  --accent-fg: #ffffff;
+  --glow: rgb(226 73 15 / 0.18);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0a0b;
+  --bg-2: #121214;
+  --fg: #ecebe7;
+  --muted: #9b9a95;
+  --faint: #66655f;
+  --line: rgb(236 235 231 / 0.09);
+  --card: rgb(255 255 255 / 0.025);
+  --accent: #ff6a3d;
+  --accent-fg: #0a0a0b;
+  --glow: rgb(255 106 61 / 0.22);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Lenis recommended styles */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: clip; }
+}
+
+/* ── Reusable pieces ──────────────────────────────────────── */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-10;
+  }
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+  }
+  .serif-i {
+    @apply font-serif italic font-normal tracking-normal;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted transition-colors;
+  }
+  .btn {
+    @apply relative inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-[background,color,border-color] duration-300;
+  }
+  .btn-primary {
+    @apply bg-fg text-bg hover:bg-accent hover:text-accent-fg;
+  }
+  .btn-ghost {
+    @apply border border-line hover:border-fg;
+  }
+
+  /* Spotlight card: a radial glow follows the cursor (--mx/--my set from JS) */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 60%);
+  }
+  .spotlight:hover::before { opacity: 1; }
+}
+
+/* Grain overlay: an inline SVG noise texture, no network request */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="light"] .grain { opacity: 0.08; mix-blend-mode: multiply; }
+
+/* Scroll progress bar: pure CSS scroll-driven animation (no JS) */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 70;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes grow { to { transform: scaleX(1); } }
+}
+
+/* Infinite marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Hidden until JS animates them in, but only when JS + motion are on */
+html.js:not(.reduce) [data-hero] { visibility: hidden; }
+
+/* Theme switch: circular reveal using the View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,264 @@
+<!doctype html>
+<!--
+  Source for public/Deepak-Bhavsar-Resume.pdf
+  Edit this file, then run:  npm run resume
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Deepak Bhavsar - AI Engineer - Resume</title>
+<style>
+  @import url("../node_modules/@fontsource-variable/geist/index.css");
+  @import url("../node_modules/@fontsource/instrument-serif/400-italic.css");
+
+  @page { size: A4; margin: 11mm 13mm 10mm; }
+  :root { --ink: #141413; --muted: #55544f; --line: #dcdad3; --accent: #c63f0c; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Geist Variable", Arial, sans-serif; font-size: 9pt; line-height: 1.36; color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 9px; border-bottom: 1.5px solid var(--ink); }
+  h1 { margin: 0; font-size: 25pt; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
+  .title { margin-top: 5px; font-size: 10.5pt; color: var(--muted); white-space: nowrap; }
+  .title em { font-family: "Instrument Serif", Georgia, serif; font-size: 12.5pt; color: var(--accent); }
+  .contact { text-align: right; font-size: 8.3pt; line-height: 1.5; color: var(--muted); white-space: nowrap; }
+  .contact b { color: var(--ink); font-weight: 500; }
+
+  section { margin-top: 9px; }
+  h2 { margin: 0 0 6px; font-size: 8pt; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  p { margin: 0; }
+
+  .skills { display: grid; grid-template-columns: 112px 1fr; row-gap: 2px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  .job + .job { margin-top: 8px; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .job-head h3 { margin: 0; font-size: 10.5pt; font-weight: 600; }
+  .job-head h3 span { font-weight: 400; color: var(--muted); }
+  .when { font-size: 8.6pt; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .job > p { margin-top: 2px; color: var(--muted); }
+
+  .proj { margin-top: 5px; break-inside: avoid; }
+  .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .proj-head h4 { margin: 0; font-size: 9.6pt; font-weight: 600; }
+  .proj-head h4 .tag { margin-left: 6px; font-size: 7.4pt; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; color: var(--accent); }
+  ul { margin: 2px 0 0; padding-left: 13px; }
+  li { margin: 0.5px 0; }
+  li::marker { color: var(--accent); }
+  .stack { margin-top: 2px; font-size: 8.3pt; color: var(--muted); }
+  .stack b { color: var(--ink); font-weight: 500; }
+  strong { font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; break-inside: avoid; }
+  .plain { list-style: none; padding: 0; }
+  .plain li { display: flex; justify-content: space-between; gap: 10px; }
+  .plain li span:nth-child(2) { color: var(--muted); white-space: nowrap; }
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Deepak Bhavsar</h1>
+    <p class="title">AI Engineer &nbsp;·&nbsp; LLM Applications, <em>Agents</em> &amp; RAG</p>
+  </div>
+  <div class="contact">
+    <b><a href="mailto:deepakbhavsar43@gmail.com">deepakbhavsar43@gmail.com</a></b><br />
+    <a href="https://www.linkedin.com/in/deepakbhavsar43/">linkedin.com/in/deepakbhavsar43</a> · <a href="https://github.com/deepakbhavsar43">github.com/deepakbhavsar43</a><br />
+    <a href="https://deepakbhavsar43.github.io/resume-website/">deepakbhavsar43.github.io/resume-website</a><br />
+    Surat, India · Open to relocation: Pune, Bengaluru, Hyderabad
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>
+    AI Engineer with <strong>6+ years</strong> of experience, including <strong>3+ years building Generative AI and LLM applications</strong>
+    for enterprise clients with OpenAI GPT-5, Gemini and Azure OpenAI. I build end-to-end LLM systems: LangGraph agents,
+    document-extraction pipelines, NL → SQL tools, virtual assistants, metadata enrichment, code modernization and synthetic data.
+    Delivered <strong>12+ enterprise GenAI POCs</strong> across the Data, HR and Finance domains. Earlier, I built Hyperledger Fabric networks and Solidity smart contracts.
+  </p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>GenAI &amp; LLMs</dt><dd>OpenAI GPT-5, Gemini, Azure OpenAI (GPT-4, GPT-4o, GPT-4o-mini), LangGraph, LangChain, AI agents, RAG, prompt engineering, few-shot / zero-shot learning, Hugging Face Transformers, Snowflake Cortex</dd>
+    <dt>Backend</dt><dd>Python, FastAPI, Flask, Node.js, TypeScript, REST APIs, uv, PDF processing</dd>
+    <dt>Data &amp; vector</dt><dd>Postgres, pgvector, Oracle SQL, Azure Cognitive Search, AWS OpenSearch, Pinecone, Snowflake, MongoDB, MySQL</dd>
+    <dt>Testing &amp; tools</dt><dd>Playwright, Docker, AWS, Azure, Git, GitHub, JIRA, SDV, React</dd>
+    <dt>Blockchain</dt><dd>Hyperledger Fabric (chaincode, Fabric SDK), Solidity, ERC-20 / 721 / 721A / 1155, Hardhat, Truffle, OpenZeppelin, Slither</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <h3>Zensar Technologies <span>· Software Engineer (Generative AI Engineer)</span></h3>
+      <span class="when">Jun 2022 – Present · Pune, India</span>
+    </div>
+    <p>Lead GenAI initiatives at ZenLabs, taking LLM use cases from POC toward production with cross-functional teams. Mentor junior engineers in GenAI, smart contracts and SSI.</p>
+
+    <div class="proj">
+      <div class="proj-head"><h4>Agentic TestOps<span class="tag">GenAI · Agents</span></h4><span class="when">Apr 2026 – Nov 2026</span></div>
+      <ul>
+        <li>Built an agentic QA platform that turns user stories and acceptance criteria into reviewable test cases, then into executable Playwright scripts.</li>
+        <li>Designed a LangGraph <strong>Testcase Agent</strong> that refines stories, generates test cases and checks coverage with guardrails, looping back to fill gaps.</li>
+        <li>Built a <strong>Script Agent</strong> that generates and validates Playwright scripts with a bounded self-repair loop; async APIs track each workflow's status and results.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> LangGraph, LangChain, OpenAI GPT-5, Python, Playwright, TypeScript</p>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><h4>Document Workflow Automation (PDF Extraction)<span class="tag">GenAI</span></h4><span class="when">Mar 2026 – Sep 2026</span></div>
+      <ul>
+        <li>Built AI-assisted extraction services that pull structured data from contracts, estimates, purchase orders and invoices, removing manual reading and re-entry.</li>
+        <li>Built API-driven workflows that send extracted data to review, approval and record-linking steps against opportunities and quotes.</li>
+        <li>Added database-backed workflow tracking, making document processing faster, more accurate and auditable.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Python, OpenAI GPT-5, Gemini, PDF processing, REST APIs, SQL, uv</p>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><h4>Data Explorer (NL → SQL)<span class="tag">GenAI</span></h4><span class="when">Mar 2025 – Aug 2025</span></div>
+      <ul>
+        <li>Built a tool that lets business users query databases in plain English and get results as text and charts.</li>
+        <li>Implemented NL → SQL with GPT-4 and structured prompts, plus an LLM-powered optimizer that refines SQL before execution.</li>
+        <li>Added AI-generated visualizations and insights; worked with the front-end team on the React UI.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Python, Flask, React, SQL, OpenAI GPT-4</p>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><h4>Code Automation &amp; Data Tech Modernization<span class="tag">GenAI</span></h4><span class="when">Sep 2024 – Feb 2025</span></div>
+      <ul>
+        <li>Generates BRDs, technical design documents, test cases and MD70 documents from uploaded source code.</li>
+        <li>Built code migration (including to PL/SQL) and database format conversion driven by LLM-generated transformation rules.</li>
+        <li>Wrote structured prompts with embedded rules and workflows for consistent, reliable LLM output.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Python, Flask, React, prompt engineering</p>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><h4>Metadata Enrichment Engine<span class="tag">GenAI</span></h4><span class="when">Apr 2024 – Aug 2024</span></div>
+      <ul>
+        <li>Built schema-enrichment pipelines that analyse and enrich database metadata for context-aware SQL generation, <strong>improving query accuracy and success rate by ~60%</strong>.</li>
+        <li>Integrated Azure OpenAI GPT-4o with Postgres; reduced manual schema analysis for developers and analysts.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Python, Flask, Postgres, Azure OpenAI GPT-4o</p>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><h4>Virtual Assistant for Enterprise Data<span class="tag">GenAI</span></h4><span class="when">Jan 2024 – Mar 2024</span></div>
+      <ul>
+        <li>Built an assistant that answers natural-language questions over a client's Postgres and Oracle databases, with automated insights and charts.</li>
+        <li>Generated and stored table metadata and few-shot prompts to improve answer accuracy.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Python, FastAPI, Postgres, Oracle SQL, Azure OpenAI</p>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><h4>Synthetic Data Generation Application<span class="tag">GenAI</span></h4><span class="when">Jul 2023 – Dec 2023</span></div>
+      <ul>
+        <li>Generates multi-table, statistically realistic datasets from user samples while protecting PII, <strong>speeding up testing and prototyping by ~40%</strong>.</li>
+        <li>Modelled table relationships and custom data types; used SDV's HMA Synthesizer for multi-table generation.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> SDV, Python, FastAPI, Postgres, Azure OpenAI</p>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><h4>Blockchain-Based Supply Chain Management<span class="tag">Blockchain</span></h4><span class="when">Apr 2023 – Jun 2023</span></div>
+      <ul>
+        <li>Built end-to-end product traceability across manufacturing, processing and distribution on Hyperledger Fabric.</li>
+        <li>Wrote JavaScript chaincode to record and verify lifecycle details; integrated a React and Node.js front end on Dockerized Fabric.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Hyperledger Fabric, chaincode (JavaScript), React, Node.js, Docker</p>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><h4>Buy Now Pay Later (BNPL) on Blockchain<span class="tag">Blockchain</span></h4><span class="when">Aug 2022 – Mar 2023</span></div>
+      <ul>
+        <li>Designed a multi-host Hyperledger Fabric network on AWS VMs, with smart contracts that automate reconciliation, <strong>cutting merchant settlement time by up to 90%</strong>.</li>
+        <li>Built blockchain APIs with Fabric SDK for UI integration; aligned the design with financial and regulatory requirements.</li>
+      </ul>
+      <p class="stack"><b>Stack:</b> Hyperledger Fabric, AWS, Node.js, Python, Fabric SDK</p>
+    </div>
+
+    <div class="proj">
+      <p><strong>Also at Zensar:</strong> Document Explorer (RAG with pgvector, LangChain and LangGraph retrieval → reranking → answer agents), an HR chatbot for candidate selection, and an identity-verification POC using Self-Sovereign Identity (SSI).</p>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <h3>Lapits Technologies <span>· Blockchain Developer</span></h3>
+      <span class="when">Apr 2021 – Jun 2022 · Noida, India</span>
+    </div>
+    <ul>
+      <li>Designed and built NFT marketplaces and DeFi applications on Ethereum, Polygon, Avalanche and Binance Smart Chain.</li>
+      <li>Wrote ERC-20, ERC-721, ERC-721A and ERC-1155 contracts, and ran security audits with Slither.</li>
+      <li><strong>Nova Deus:</strong> Solidity contracts for a DAO-governed Web3 marketplace whose revenue funds incubation and fundraising.</li>
+      <li><strong>Get Smart Token:</strong> ERC-20 governance tokens and Snapshot.org voting for a US client's education-funding DAO.</li>
+      <li><strong>Seedify.Fund:</strong> created Snapshot DAO spaces and integrated ERC-20 token governance.</li>
+      <li>Worked directly with clients on requirements and mentored junior developers on smart contract design and testing.</li>
+    </ul>
+    <p class="stack"><b>Stack:</b> Solidity, Hardhat, Truffle, Web3.js, Snapshot, EVM chains</p>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <h3>Rain Infotech <span>· Blockchain Developer</span></h3>
+      <span class="when">Dec 2020 – Mar 2021 · Surat, India</span>
+    </div>
+    <ul>
+      <li>Integrated the Coinbase Rosetta SDK to make a custom altcoin compatible with Coinbase.</li>
+      <li>Researched and built Solidity smart contracts for fintech and tokenization use cases.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <h3>1Rivet <span>· Machine Learning Engineer Intern</span></h3>
+      <span class="when">Dec 2019 – May 2020 · Valsad, India</span>
+    </div>
+    <ul>
+      <li>Built a sentiment analysis model and classification pipelines for social media datasets in Python.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cols">
+  <div>
+    <h2>Awards &amp; recognition</h2>
+    <ul class="plain">
+      <li><span>GenAI &amp; Blockchain POCs showcased to global clients</span><span>2023–24</span></li>
+      <li><span>36th Rank, Google Cloud DevJam Hands-on Challenge</span><span>2020</span></li>
+      <li><span>Artificial Intelligence &amp; Deep Learning Hackathon</span><span>2020</span></li>
+      <li><span>Gujarat Industrial Hackathon</span><span>2019</span></li>
+      <li><span>Stack Overflow: 9,500+ reputation, 40+ badges</span><span>Ongoing</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Certifications</h2>
+    <ul class="plain">
+      <li><span>Ignite AI / GenAI Academy: Pioneering GenAI &amp; AI-Assisted Engineering (Zensar)</span></li>
+      <li><span>Python Programming and Generative AI (Zensar)</span></li>
+      <li><span>Artificial Intelligence and Machine Learning (Skillsoft)</span></li>
+      <li><span>Blockchain Basics (Coursera)</span></li>
+    </ul>
+    <h2 style="margin-top:8px">Education</h2>
+    <ul class="plain">
+      <li><span>B.Tech, Computer Engineering</span><span>2017 – 2020</span></li>
+      <li><span>Diploma, Computer Engineering</span><span>2012 – 2015</span></li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
