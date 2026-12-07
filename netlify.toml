@@ -1,0 +1,14 @@
+# Netlify build settings (the live site: https://www.deepakbhavsar.com)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  SITE_URL = "https://www.deepakbhavsar.com"
+
+# Serve the LLM files as UTF-8 text so the browser and crawlers show them correctly
+[[headers]]
+  for = "/llms*.txt"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"

@@ -3,9 +3,10 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
-// SITE_URL / BASE_PATH are set by the GitHub Pages workflow.
-// For Netlify / Vercel / Cloudflare / a custom domain, leave BASE_PATH empty.
-const site = process.env.SITE_URL || "https://deepakbhavsar43.github.io";
+// The live site is on Netlify at the custom domain. Canonical URLs, the sitemap, robots.txt and
+// llms.txt are all built from `site`, so it must be the real public address.
+// SITE_URL overrides it; BASE_PATH is only needed when hosting under a sub-path.
+const site = process.env.SITE_URL || "https://www.deepakbhavsar.com";
 const base = process.env.BASE_PATH || "/";
 
 export default defineConfig({

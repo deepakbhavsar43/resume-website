@@ -58,17 +58,14 @@ npm run preview   # serve the built site
 
 1. Go to <https://web3forms.com>, enter your email and copy the access key it sends you.
 2. Local: create `.env` with `PUBLIC_WEB3FORMS_KEY=your-key`.
-3. GitHub Pages: repo **Settings → Secrets and variables → Actions → Variables** → add `PUBLIC_WEB3FORMS_KEY`.
+3. Netlify: **Site configuration → Environment variables** → add `PUBLIC_WEB3FORMS_KEY`, then redeploy.
 
 The key is meant to be public, so it's fine in client code. Without one, the form opens the visitor's email app instead.
 
-## Deploy (all free)
+## Deploy
 
-**GitHub Pages** (already set up): `.github/workflows/deploy.yml` builds and deploys on every push to `master`.
-In the repo, go to **Settings → Pages → Source** and choose **GitHub Actions**.
-The site will be at `https://deepakbhavsar43.github.io/resume-website/`.
+The live site is **https://www.deepakbhavsar.com**, hosted free on **Netlify**. Netlify rebuilds automatically on every push to the connected branch.
+Build settings live in [`netlify.toml`](netlify.toml) (`npm run build`, publish `dist`).
 
-**Netlify / Vercel / Cloudflare Pages**: import the repo. Build command `npm run build`, output folder `dist`.
-No base path is needed. Set `SITE_URL` to your final URL so canonical and OG links are correct.
-
-**Custom domain**: set `SITE_URL=https://yourdomain.com` and `BASE_PATH=/`.
+`SITE_URL` (default `https://www.deepakbhavsar.com`) is the address used for canonical links, the sitemap, robots.txt and llms.txt.
+If the domain ever changes, update it in `astro.config.mjs` and `netlify.toml`. `BASE_PATH` is only needed when hosting under a sub-path.
